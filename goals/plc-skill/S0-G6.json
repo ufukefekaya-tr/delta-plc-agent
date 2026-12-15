@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "S0-G6",
   "slice": "S0",
-  "revision": 1,
+  "revision": 2,
   "status": "ACCEPTED",
   "outcome": "CHANGED",
   "title": "Verify candidate behavior",
@@ -19,10 +19,11 @@
     "docs/public/SKILL_0_4_VALIDATION.json": "8e7db907925bad22241b6a00033beca6aa434e2a3e47d81238120da4f74c3a3e",
     "tests/skills/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "tests/skills/test_runtime_invariants.py": "de557ef4e40263f53b01577d0a69284b5534e23d35a267350503b107820f3b91",
-    "tests/skills/test_skill_package.py": "e76d6fc3962606c8adc7f5b40a48bbf408cf7c49be2f80a5d320b98d8ab628e0",
+    "tests/skills/test_skill_package.py": "b3b5ce6739067946a4993b21f6a8f3d60bec539782a5908032b4cf7f7605c9d2",
     "tests/skills/test_skill_stdio.py": "6c2cc622a11abab8276d6b3497bd22fb758370c7d5300abb6bc50a682431eb54",
     "tools/skill_goals.py": "f46c13d696ccdf745920c6fecaa1f4cd6e20d6ea5f88b3f078f84d1c6c1d7185",
-    "workflows/plc-skill/S0-G6.json": "32bd2b843d57b25bc48fb7db72be0f16dd239783c7c5fd0f2856bffbaa61ae81"
+    "workflows/plc-skill/S0-G6.json": "32bd2b843d57b25bc48fb7db72be0f16dd239783c7c5fd0f2856bffbaa61ae81",
+    "tests/delta_files/test_offline_formats.py": "287b8d665890fde3403412e4953c980fc7566306ba596eae29b774727c70f5de"
   },
   "output_hashes": {
     "docs/plans/plc-skill/BEHAVIOR_REVIEW.json": "ed300fd7f22c278aa81bafedab0283c7e50685274da41dd8fb32322a5b4e5d41",
@@ -55,11 +56,16 @@
   ],
   "evidence": [
     "docs/public/SKILL_0_4_VALIDATION.json",
-    "docs/plans/plc-skill/BEHAVIOR_REVIEW.json"
+    "docs/plans/plc-skill/BEHAVIOR_REVIEW.json",
+    "tests/delta_files/test_offline_formats.py"
   ],
   "gaps": [],
   "rollback": "Revert only owned candidate changes; do not overwrite host/customer/device state",
   "next_step": "Independent final code/report/package review",
-  "history": [],
+  "history": [
+    {
+      "decision": "Refresh reviewed file-only inputs for core 0.5.0 and skill 1.1.0. Scope and verification in docs/adapters/delta-files.md. Prior release evidence remains historical."
+    }
+  ],
   "hash_algorithm": "sha256-text-lf-v1"
 }

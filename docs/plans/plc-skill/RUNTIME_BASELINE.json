@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_commit": "0584d9d1f85b8ec7f59cbf7c20c70b9e0fd365c1",
-  "policy": "S0 preserves executable runtime source; package version is separate",
+  "policy": "The source commit records the original S0 freeze. Core 0.5.0 changes only the offline file paths and catalog shown in offline_update. AX and serial execution remain pinned.",
   "files": {
     "backends/ax/adapters/ax_deployment_worker/ax308_sp18_target.py": "50128d99b65629ccc914fbc1a4959301b585bec34a44d4c4965b4a52414dd3cb",
     "backends/ax/adapters/ax_deployment_worker/worker.py": "1aa379d98b10185e0888d5f16bb9201feb55adfd0705f7a3cd43199c2c176006",
@@ -35,8 +35,9 @@
     "backends/ax/src/axmcp_offline/universal_adapter.py": "caf6ba2f223cbca186bd95b6805218fb3d3f554c460bee497d140865dd47b9e0",
     "backends/ax/src/axmcp_offline/window_guard.py": "2c4986d02a4e94a9a6332bd2db6c03f037000b29b7542ae263105527759a3518",
     "src/universal_plc/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
-    "src/universal_plc/adapters.py": "91432154e48e9c8c26a9724f29bd57aaf69916df01270ae5aa32e10b77bb5823",
+    "src/universal_plc/adapters.py": "2c93ad0d862458298e4d08f56935a780bfd273d1fe1cbd5cee10d18bacb8b66d",
     "src/universal_plc/cli.py": "2d7218a0385c08a777a6b864890f12d7ca48b94a3c21460146d997aa2e4066e8",
+    "src/universal_plc/data/catalog.json": "78feae15e01b5916f64ca391395fe74ac1195d38d9b7f1adfa919d29f2b5efbb",
     "src/universal_plc/delta_files/__init__.py": "5d040d4c3bc77a7a06eb6aae23276068e4d64a142bf6b54af4ea5bb04886904b",
     "src/universal_plc/delta_files/_vendor/__init__.py": "248ad5f735941951105f5e38725c2b29593eaf8573ed945d230e1d9588f2481e",
     "src/universal_plc/delta_files/_vendor/il2mpu.py": "ab42b7a942c9fe1f93851a895f2a38711f02c919d801fdc0d35b5051e2dd0ca3",
@@ -45,10 +46,11 @@
     "src/universal_plc/delta_files/_vendor/mpu2il.py": "0331169a95079f98b1607f67ed39e330acee76377d1de3f188a68ce8b54f12bb",
     "src/universal_plc/delta_files/_vendor/mpu_codec.py": "bfae10342b9d0183ebe0a49a4f5531be475581568582326e11d5024004ca0480",
     "src/universal_plc/delta_files/adapter.py": "550d942d53f6c0402958f7592060757a24bbe236ac019f6329dbe1fc29268380",
-    "src/universal_plc/delta_files/containers.py": "875bc9323ad3b99d3d68c5106f295006fea0b09a53b3ad103a7a5a6bcc4ee350",
+    "src/universal_plc/delta_files/containers.py": "0a1ad380d2e37992ba9e76c7c326ae0e7800a7a77cbfd1c5c5add860099e8f72",
     "src/universal_plc/delta_files/dvp.py": "a4c2b840666f5fb9a53e21df0e36c1e7277673a4ae9e19f9e3cc7a154339959c",
     "src/universal_plc/delta_files/limits.py": "30f4e14cb57f123b8088c6732da8812d376f76196e7a0a36238001f6deb0b265",
     "src/universal_plc/delta_files/packages.py": "09e39f69408f3b89e3067fac3c570708688979321ebf64cce4bebfa01457e78e",
+    "src/universal_plc/delta_files/wpl_sv.py": "fabb2e5b4abe81543f5fce7b3cad9282a87302a69e4ed28f3595bbcbf386555f",
     "src/universal_plc/dvp_controls.py": "ab12131202ae5ffa70c0508218548f2ff6e1639f51f9ba4619c3ef705eb030a9",
     "src/universal_plc/dvp_native.py": "ced3364a67210d1c6702eb75f9c8301b0158e4ae91d92d221fda5153141f4bf6",
     "src/universal_plc/dvp_serial.py": "f6977ace8f3700b9ba74264f14e280a9fddc7a61012719fc7300bb04d754686c",
@@ -60,5 +62,15 @@
     "src/universal_plc/service.py": "34f03ae485b3b842b694a94fb400f5d1037fa800d2a2c28950637efb2b05902b",
     "src/universal_plc/storage.py": "6d1829dd486795b422b71764f3dbed79fc04cedfe22666da1a37439d7903faaf"
   },
-  "hash_algorithm": "sha256-lf-normalized"
+  "hash_algorithm": "sha256-lf-normalized",
+  "offline_update": {
+    "parent": "30621987fe8ff938b23709b8982ba2c56f6b7736",
+    "core_version": "0.5.0",
+    "prior": {
+      "src/universal_plc/adapters.py": "91432154e48e9c8c26a9724f29bd57aaf69916df01270ae5aa32e10b77bb5823",
+      "src/universal_plc/delta_files/containers.py": "875bc9323ad3b99d3d68c5106f295006fea0b09a53b3ad103a7a5a6bcc4ee350",
+      "src/universal_plc/delta_files/wpl_sv.py": null,
+      "src/universal_plc/data/catalog.json": "4424c94578c9421b3a428d1fee43cf47a9ebc576a9789d158e327fe3c3780464"
+    }
+  }
 }

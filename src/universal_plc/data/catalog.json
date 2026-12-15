@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-10-17",
+  "as_of": "2026-12-15",
   "adapters": {
     "delta.ispsoft": {
       "toolchain": "ispsoft",
@@ -143,6 +143,17 @@
         "project.create"
       ],
       "qualification": "per model and operation; migration must be requalified"
+    },
+    "delta.wplsoft.sv": {
+      "toolchain": "wplsoft",
+      "formats": [
+        ".dvp"
+      ],
+      "file_operations": [
+        "wpl.inspect"
+      ],
+      "native_operations": [],
+      "qualification": "Offline D8 family 7 listing only"
     }
   },
   "rules": [
@@ -324,6 +335,22 @@
       "mapping_uncertainties": [
         "DVP14SS211R is human-declared model; USB HMI and firmware/capacity readings do not prove exact CPU identity.",
         "SS2 native contract is statically pinned; exact private ACK and program transfer require current live qualification. Prior online/read proof does not prove a program transfer."
+      ]
+    },
+    {
+      "id": "delta-dvp-sv-file",
+      "vendor": "delta",
+      "family": "DVP",
+      "model_pattern": "DVP28SV",
+      "adapters": [
+        "delta.wplsoft.sv"
+      ],
+      "exact_models": [
+        "DVP28SV"
+      ],
+      "evidence": "Observed WPLSoft D8 family 7 program blocks and independent IL comparison. See docs/adapters/delta-files.md.",
+      "mapping_uncertainties": [
+        "DVP28SV is a file profile. No exact CPU, order suffix, compiled behavior or serial connection is inferred."
       ]
     }
   ]

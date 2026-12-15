@@ -62,11 +62,11 @@ class SkillPackageTests(unittest.TestCase):
     def test_operation_name_is_insufficient_for_version_module_and_argument_compatibility(self):
         manifest=json.loads((package.SKILL/'references/compatibility.json').read_text())
         name='dvp.il_to_mpu';recipe=manifest['recipes'][name]
-        valid=package.check_recipe(manifest,name,'0.4.0',recipe['module_sha256'],recipe['tools'])
+        valid=package.check_recipe(manifest,name,manifest['core_version'],recipe['module_sha256'],recipe['tools'])
         self.assertEqual(valid['status'],'COMPATIBLE');self.assertFalse(valid['grants_authority'])
         for change in ('version','module','schema','missing'):
-            tools=copy.deepcopy(recipe['tools']);hashes=dict(recipe['module_sha256']);version='0.4.0'
-            if change=='version':version='future-unqualified'
+            tools=copy.deepcopy(recipe['tools']);hashes=dict(recipe['module_sha256']);version=manifest['core_version']
+            if change=='version':version='0.4.0'
             elif change=='module':hashes[next(iter(hashes))]='0'*64
             elif change=='schema':tools['adapter.invoke']['required_fields']['arguments']={'type':'string'}
             else:tools.pop('adapter.invoke')

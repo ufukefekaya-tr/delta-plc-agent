@@ -2,9 +2,9 @@
   "schema_version": 1,
   "id": "S0-G0",
   "slice": "S0",
-  "revision": 1,
+  "revision": 2,
   "status": "ACCEPTED",
-  "outcome": "NO_CHANGE",
+  "outcome": "CHANGED",
   "title": "Freeze invariants",
   "dependencies": [],
   "workflow": "workflows/plc-skill/S0-G0.json",
@@ -48,9 +48,9 @@
     "backends/ax/src/axmcp_offline/universal_adapter.py": "caf6ba2f223cbca186bd95b6805218fb3d3f554c460bee497d140865dd47b9e0",
     "backends/ax/src/axmcp_offline/window_guard.py": "2c4986d02a4e94a9a6332bd2db6c03f037000b29b7542ae263105527759a3518",
     "docs/plans/plc-skill/PLAN.md": "1ee16d2a3493dd02e05ad4123b28f9ca264ac3638ed211c44d535a8ffbf4308b",
-    "docs/plans/plc-skill/RUNTIME_BASELINE.json": "addc4e796ebaf332a902289b92ced71505d2f89674b24512f5d4f4f750bf555e",
+    "docs/plans/plc-skill/RUNTIME_BASELINE.json": "d3ffb9f09e922d9cae346961547d44afb1e5ae6577fb0dfe82435126c9e7063f",
     "src/universal_plc/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
-    "src/universal_plc/adapters.py": "91432154e48e9c8c26a9724f29bd57aaf69916df01270ae5aa32e10b77bb5823",
+    "src/universal_plc/adapters.py": "2c93ad0d862458298e4d08f56935a780bfd273d1fe1cbd5cee10d18bacb8b66d",
     "src/universal_plc/cli.py": "2d7218a0385c08a777a6b864890f12d7ca48b94a3c21460146d997aa2e4066e8",
     "src/universal_plc/delta_files/__init__.py": "5d040d4c3bc77a7a06eb6aae23276068e4d64a142bf6b54af4ea5bb04886904b",
     "src/universal_plc/delta_files/_vendor/__init__.py": "248ad5f735941951105f5e38725c2b29593eaf8573ed945d230e1d9588f2481e",
@@ -60,7 +60,7 @@
     "src/universal_plc/delta_files/_vendor/mpu2il.py": "0331169a95079f98b1607f67ed39e330acee76377d1de3f188a68ce8b54f12bb",
     "src/universal_plc/delta_files/_vendor/mpu_codec.py": "bfae10342b9d0183ebe0a49a4f5531be475581568582326e11d5024004ca0480",
     "src/universal_plc/delta_files/adapter.py": "550d942d53f6c0402958f7592060757a24bbe236ac019f6329dbe1fc29268380",
-    "src/universal_plc/delta_files/containers.py": "875bc9323ad3b99d3d68c5106f295006fea0b09a53b3ad103a7a5a6bcc4ee350",
+    "src/universal_plc/delta_files/containers.py": "0a1ad380d2e37992ba9e76c7c326ae0e7800a7a77cbfd1c5c5add860099e8f72",
     "src/universal_plc/delta_files/dvp.py": "a4c2b840666f5fb9a53e21df0e36c1e7277673a4ae9e19f9e3cc7a154339959c",
     "src/universal_plc/delta_files/limits.py": "30f4e14cb57f123b8088c6732da8812d376f76196e7a0a36238001f6deb0b265",
     "src/universal_plc/delta_files/packages.py": "09e39f69408f3b89e3067fac3c570708688979321ebf64cce4bebfa01457e78e",
@@ -75,7 +75,9 @@
     "src/universal_plc/service.py": "34f03ae485b3b842b694a94fb400f5d1037fa800d2a2c28950637efb2b05902b",
     "src/universal_plc/storage.py": "6d1829dd486795b422b71764f3dbed79fc04cedfe22666da1a37439d7903faaf",
     "tests/skills/test_runtime_invariants.py": "de557ef4e40263f53b01577d0a69284b5534e23d35a267350503b107820f3b91",
-    "workflows/plc-skill/S0-G0.json": "825922a20674dd253a3a6cbbe38933497ff21111590816ede4fbffe97265689f"
+    "workflows/plc-skill/S0-G0.json": "825922a20674dd253a3a6cbbe38933497ff21111590816ede4fbffe97265689f",
+    "src/universal_plc/data/catalog.json": "78feae15e01b5916f64ca391395fe74ac1195d38d9b7f1adfa919d29f2b5efbb",
+    "src/universal_plc/delta_files/wpl_sv.py": "fabb2e5b4abe81543f5fce7b3cad9282a87302a69e4ed28f3595bbcbf386555f"
   },
   "output_hashes": {},
   "read_scope": [
@@ -98,7 +100,8 @@
   "evidence": [
     "docs/plans/plc-skill/SOURCE_AUDIT.json",
     "tests/skills/test_runtime_invariants.py",
-    "tests/dvpserial/fixtures/PROVENANCE.md"
+    "tests/dvpserial/fixtures/PROVENANCE.md",
+    "tests/delta_files/test_offline_formats.py"
   ],
   "gaps": [],
   "rollback": "Revert only owned candidate changes; do not overwrite host/customer/device state",
@@ -106,6 +109,9 @@
   "history": [
     {
       "decision": "Source audit/fixture and metadata acceptance; no native or physical acceptance"
+    },
+    {
+      "decision": "Refresh reviewed file-only inputs for core 0.5.0 and skill 1.1.0. Scope and verification in docs/adapters/delta-files.md. Prior release evidence remains historical."
     }
   ],
   "hash_algorithm": "sha256-text-lf-v1"

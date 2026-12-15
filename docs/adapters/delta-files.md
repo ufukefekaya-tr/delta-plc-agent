@@ -1,5 +1,50 @@
 # Delta dosya adaptörleri
 
+## 0.5.0 dosya profilleri
+
+### DVP28SV · WPLSoft
+
+D8 biçiminde, aile kodu 7 olan 30.000 sözcüklük korumasız program alanını
+okumak için aşağıdaki hedefi `target.resolve` ve `workspace.create` çağrılarına
+verin. Çalışma alanına `baseline_path` ile dosyayı, `expected_sha256` ile özetini bağlayın.
+
+```json
+{"vendor":"delta","family":"DVP","model":"DVP28SV","toolchain":"wplsoft","project_format":".dvp"}
+```
+
+`adapter.invoke` çağrısında işlem `wpl.inspect`, `arguments` değeri
+`{"input_path":"baseline.dvp","start":0,"limit":128}` olmalıdır.
+Çalışma alanının `workspace_id` ve `expected_context_digest` alanlarını kullanın.
+`start` sıfır tabanlı komut sırasıdır. `step` ilk program sözcüğünden uzaklığı verir.
+`limit` 1–256 arasındadır. `next_start` doluysa sonraki sayfayı bu değerle alın.
+Her sayfada `input_sha256` aynı kalmalıdır.
+
+Okuyucu her sayfadan önce etkin programı komut sınırındaki END'e kadar doğrular.
+Tanımsız komut veya operand, koruma, uyumsuz biçim ya da sağlama toplamı hatası
+varsa kısmi döküm vermez. `FILE_INSPECTION` yalnız dosyada kayıtlı komutları kapsar.
+Ladder çizimi, yorumlar, fiziksel CPU ve saha davranışı ayrıca doğrulanır.
+Bu profil dosyaya yazmaz ve seri bağlantı açmaz. SS2 aktarım kodu aynıdır.
+
+### AS228P · ISPSoft
+
+`AS228P-A` ve `ispsoft` seçildiğinde `isp.inspect`, `isp.unpack`, `isp.pack`,
+`isp.patch_st` ve `isp.roundtrip` artık 1020/3011 kaynak işaretçisini tanır.
+Kaynak uzunluğu, CRC, model, koruma alanı ve sıkıştırma sınırları denetlenir.
+Değişmeyen kaynağın derlenmiş ön bölümü korunur. Değişen kaynak yeni dosyaya
+yazılırken eski yürütülebilir bölüm çıkarılır. Çıktı yeniden açılarak kaynak
+baytları karşılaştırılır. Eski sürüme dönüş için ilk dosyayı koruyun.
+3011 desteği yalnız gözlenen AS228P düzeniyle sınırlıdır.
+
+### Doğrulama
+
+`python -m unittest tests.delta_files.test_offline_formats` sentetik dosyalarla
+çalışır. Ayrı yerel karşılaştırmada 16 DVP dosyası okundu. Dökümü bulunan altı
+sürümün 6.046 komutu eşleşti. Dört ISP dosyasında kaynak geri okundu ve düzenleme
+sonrası eski derlenmiş bölümün taşınmadığı doğrulandı. Özel dosyalar dağıtıma
+girmez. Üretici derlemesi, panel ve PLC testleri yapılmadı.
+
+## Önceki sürümler
+
 17 Ekim 2026: Bu belge yalnız dosya adaptörünün kapsamını anlatır. Güncel DVP seri/M/D/watch uygulaması [ayrı adaptördedir](dvp-controls.md); WPLSoft ajan akışı [runbook içindedir](../DVP_AGENT_RUNBOOK.md).
 
 11 Ekim temelinden gelen `DeltaFileAdapter` gerçek dosya dönüşümleri sunar. Sonuçlar **FILE_TRANSFORM** kanıtıdır. Vendor derleme, simülatör, donanıma bağlanma veya canlı kabul anlamına gelmez.
@@ -16,7 +61,7 @@ capabilities = adapter.capabilities()
 result = adapter.invoke("isp.inspect", {"input_path": "task/input.isp"})
 ```
 
-Python standart kütüphanesi yeterlidir. Dönüştürücüler ve MIT bildirimleri Python paketinin içindedir; çalışma sırasında internetten kod alınmaz, eski proje/checkout aranmaz. `wplsoft` ve `diadesigner` profilleri aynı sınıftan sorgulanabilir; burada yerel işlemler için `not_implemented` döndürür. Gerçek IDE adaptörü ayrıca bağlanmalıdır.
+Python standart kütüphanesi yeterlidir. Dönüştürücüler ve MIT bildirimleri Python paketinin içindedir; çalışma sırasında internetten kod alınmaz, eski proje/checkout aranmaz. DVP28SV dosya okuması ayrı bir adaptördedir. WPLSoft ve DIADesigner IDE işlemleri bu sınıfta uygulanmaz. Gerçek IDE adaptörü ayrıca bağlanmalıdır.
 
 Çağıran Universal MCP, açık dosya argümanlarını görev çalışma alanına sınırlar. Dönüştürücü; arşiv/manifest içindeki yolları ayrıca doğrular. Mevcut dosya veya dizinin üzerine yazılmaz; çıktı üst dizini önceden var olmalıdır. Kaynak proje korunur. Sonuçlarda girdi/çıktı SHA-256, `vendor_compile: false` ve `live_execution: false` bulunur. Geçersiz işlemler `FileTransformError` üretir.
 

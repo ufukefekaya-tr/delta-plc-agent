@@ -10,6 +10,10 @@ explicit compatible DVP-SE template generation. Model variants and source-pointe
 formats are bounded by the current codec. Preserve original bytes and hashes,
 use new output names, then read back source and check declarations/encoding.
 
+For AS228P-A, file 1020 / format 3011, inspect the explicit source pointer.
+Packing changed source emits a source-only file. Keep the original for
+rollback and check the new source with isp.inspect and isp.unpack.
+
 File operations return FILE_TRANSFORM with vendor_compile=false and
 live_execution=false. Updating source while retaining a compiled prefix makes
 that prefix stale. Opening, saving, repacking or a zero-error unused POU does not

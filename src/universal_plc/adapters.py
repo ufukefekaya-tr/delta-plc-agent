@@ -30,6 +30,9 @@ class AdapterManager:
             except ImportError as exc:
                 raise PLCError("AX_BACKEND_NOT_INSTALLED: install the bundled backends/ax package") from exc
             adapter = AxAdapter(self.ax_config)
+        elif adapter_id == "delta.wplsoft.sv":
+            from .delta_files.wpl_sv import SVFileAdapter
+            adapter = SVFileAdapter()
         elif adapter_id == "delta.dvpserial":
             from .dvp_serial import DvpSerialAdapter
             adapter = DvpSerialAdapter()

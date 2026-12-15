@@ -51,7 +51,7 @@ def validate(root: Path) -> dict:
     if not entry.startswith('---\n') or '\nname: delta-plc-engineering\n' not in entry:
         raise ValueError('Skill frontmatter/name mismatch')
     manifest = json.loads((root/'references/compatibility.json').read_text('utf-8'))
-    if manifest['skill_version'] != '1.0.0' or manifest['license'] != 'MIT':
+    if manifest['skill_version'] != '1.1.0' or manifest['license'] != 'MIT':
         raise ValueError('Unexpected skill identity')
     files={name:sha((root/name).read_bytes()) for name in sorted(MEMBERS)}
     if 'PACKAGE_MANIFEST.json' in actual:
@@ -149,7 +149,7 @@ def build(root: Path, output: Path, source_tree: str, repository: Path=ROOT) -> 
     if not output.parent.is_dir():
         raise ValueError('Choose an existing output directory')
     payload = io.BytesIO()
-    provenance = dict(schema_version=1,source_tree=source_tree,skill_version='1.0.0',
+    provenance = dict(schema_version=1,source_tree=source_tree,skill_version=json.loads(members['references/compatibility.json'])['skill_version'],
                       license='MIT',files={name:sha(data) for name,data in sorted(members.items())},evidence_scope='SOFTWARE_ONLY')
     with zipfile.ZipFile(payload,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
         for name in sorted(MEMBERS | {'PACKAGE_MANIFEST.json'}):

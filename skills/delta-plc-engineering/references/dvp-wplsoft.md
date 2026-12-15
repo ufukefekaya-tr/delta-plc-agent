@@ -5,6 +5,14 @@ project route is not the serial transport route. The current serial model is
 DVP14SS211R with toolchain=dvpserial; do not attach a project_format=.dvp to that
 serial target. Keep the source hash separately in the job/workspace context.
 
+For offline DVP28SV files use model=DVP28SV, toolchain=wplsoft and
+project_format=.dvp. Resolve wpl.inspect and create a workspace with a
+SHA-256-pinned baseline. Invoke wpl.inspect with input_path=baseline.dvp.
+Follow next_start using start until null, keeping input_sha256 fixed. Steps are
+word offsets. A valid checksum covers the active program through END. Treat
+the editor grid, comments, exact CPU and physical behavior as unverified.
+The SV file route has no serial, transfer or write operation.
+
 WPLSoft editing, creation, vendor compilation, save/reopen and requested download
 use the accessible vendor IDE workflow. The delta.wplsoft catalog entry does not
 implement a native MCP compiler. Do not manufacture adapter.invoke calls for

@@ -8,6 +8,8 @@ AI ajanınız MCP ve mühendislik skill'iyle yerel AX projesini planlasın, olu�
 [![Release](https://img.shields.io/github/v/release/ufukefekaya-tr/delta-plc-agent)](https://github.com/ufukefekaya-tr/delta-plc-agent/releases)
 [English](README.md) · Türkçe
 
+**0.5.0 yenilikleri** · DVP28SV WPLSoft dosyasından komutları okuyun. AS228P ISPSoft 3011 kaynaklarını açın ve yeniden paketleyin. [Dosya profilleri ve örnekler](docs/adapters/delta-files.md).
+
 [![AX mühendislik akışı: plan, oluşturma, revizyon, derleme, doğrulama](assets/showcase/ax-run-summary.gif)](docs/showcase/AX_DEMO.md)
 
 **[Gerçek AX koşusunu inceleyin](docs/showcase/AX_DEMO.md) · [İlk görevinize başlayın](docs/QUICKSTART.md) · [Mühendislik skill'ini ekleyin](docs/public/SKILL.md)**

@@ -4,7 +4,7 @@ description: Engineer Delta AX, AS and DVP PLC projects with the Delta PLC Agent
 license: MIT
 metadata:
   author: ufukefekaya-tr
-  version: "1.0.0"
+  version: "1.1.0"
   runtime_requirements: Configured Delta PLC Agent MCP; matching host-installed Windows tools for vendor-native work. Offline source operations can run on other hosts.
 ---
 

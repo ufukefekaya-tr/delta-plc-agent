@@ -8,6 +8,8 @@ Let your AI agent plan, create and revise a native AX project, use compiler feed
 [![Release](https://img.shields.io/github/v/release/ufukefekaya-tr/delta-plc-agent)](https://github.com/ufukefekaya-tr/delta-plc-agent/releases)
 [English](README.md) · [Türkçe](README.tr.md)
 
+**New in 0.5.0** · Inspect DVP28SV WPLSoft programs offline and read or repack AS228P ISPSoft 3011 sources. [File profiles and examples](docs/adapters/delta-files.md).
+
 [![AX engineering: plan, create, revise, build, verify](assets/showcase/ax-run-summary.gif)](docs/showcase/AX_DEMO.md)
 
 **[See the real AX run](docs/showcase/AX_DEMO.md) · [Start your first task](docs/QUICKSTART.md) · [Add the engineering skill](docs/public/SKILL.md)**

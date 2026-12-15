@@ -23,9 +23,10 @@ Delta PLC Agent separates the reusable engineering interface from each model's t
 | Path | Included implementation | Qualification |
 |---|---|---|
 | AX | Project factory, ST/Ladder workers, build/readback, jobs, artifact and deployment infrastructure; 24 standalone MCP operations, 5 replay tools and additional Universal `project.create` | Model, IDE/device profile and operation are qualified individually. Public-chain and live deployment acceptance are separate. |
-| ISPSoft files | Container roundtrip, existing ST/local-variable patch, POU/library import/export | Software-tested transforms; AS native IDE creation/build acceptance is a separate step. |
+| ISPSoft files | AS228P 3011 source pointers, container roundtrip, existing ST/local-variable patch, POU/library import/export | Software-tested transforms; AS native IDE creation/build acceptance is a separate step. |
 | DVP file tools | Supported CSV IL↔MPU; explicit DVP-SE template-based JSON generation | Command subset and exact target checks. File generation is not vendor compilation or general DVP→AS conversion. |
 | DVP serial | ASCII/DirectLink CDC, inventory, identity/status/reads, profile commands and 16-bit D writes with readback, watch and reconciliation | Current serial model: `DVP14SS211R`. Live operations require current source/target enrollment. Hardware acceptance is separate from software tests. |
+| WPLSoft file inspection | DVP28SV · D8 family 7 · wpl.inspect | Checksum-verified instruction pages. No grid, native writer, serial session or CPU verification. |
 | WPLSoft | Agent Computer Use recipe for editing, compile, save/reopen and requested download; MCP observation | Documented agent workflow, not a WPLSoft MCP compiler. Native acceptance requires accessible IDE and current target. |
 | SS2 transfer | Opt-in backup/preparation/execution/reconciliation software | Experimental; live transfer qualification remains open. |
 | DIADesigner | Model/toolchain catalog route | Native implementation is a roadmap workstream. |
