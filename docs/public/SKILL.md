@@ -13,7 +13,9 @@ identity, connected tool schemas and operation-specific argument contracts.
 Installed metadata must agree with loaded source; a source-path override is not
 a substitute for the matching installed release.
 
-Current package identities: **core 0.5.0, AX 0.4.0, skill 1.1.0**. Existing MCP
+For .isp work, follow the [ISPSoft operation table](../../skills/delta-plc-engineering/references/ispsoft-diadesigner.md) before concluding that file creation is unavailable.
+
+Current package identities: **core 0.5.0, AX 0.4.0, skill 1.1.1**. Existing MCP
 commands and operation paths remain available without this skill. A missing or
 incompatible recipe does not remove unrelated known features or diagnostics.
 The public core does not silently acquire private AS engineering tools.

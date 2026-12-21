@@ -51,7 +51,7 @@ def validate(root: Path) -> dict:
     if not entry.startswith('---\n') or '\nname: delta-plc-engineering\n' not in entry:
         raise ValueError('Skill frontmatter/name mismatch')
     manifest = json.loads((root/'references/compatibility.json').read_text('utf-8'))
-    if manifest['skill_version'] != '1.1.0' or manifest['license'] != 'MIT':
+    if manifest['skill_version'] != '1.1.1' or manifest['license'] != 'MIT':
         raise ValueError('Unexpected skill identity')
     files={name:sha((root/name).read_bytes()) for name in sorted(MEMBERS)}
     if 'PACKAGE_MANIFEST.json' in actual:

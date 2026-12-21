@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "S0-G4",
   "slice": "S0",
-  "revision": 2,
+  "revision": 3,
   "status": "ACCEPTED",
   "outcome": "CHANGED",
   "title": "Implement optional skill",
@@ -16,23 +16,23 @@
   ],
   "input_hashes": {
     "skills/delta-plc-engineering/LICENSE": "d5cc351a99435261b6efa200f4329ffc1405292dcd5c032fd194d2a82afe6655",
-    "skills/delta-plc-engineering/SKILL.md": "ee1ebb61aff4811d875479454165dfc04b33d375c09f45f5dbbb1469404d85b6",
+    "skills/delta-plc-engineering/SKILL.md": "705547b6a765c9e985ff77f35e891cb5073ab1b63664e2b25c4ef52305d77215",
     "skills/delta-plc-engineering/references/ax.md": "3470b1d91c24bfd43ab0e5fc4573a0ca12178068efcfbb4bee205c3f277fae9a",
     "skills/delta-plc-engineering/references/bootstrap.md": "b4ad633540b63329b3093c4e90524e4a7ce28ccc4a577cbd9a644939fd43b7a6",
-    "skills/delta-plc-engineering/references/compatibility.json": "15c0aac25f21bd5a7ce0dffe4d0ea87c9614b441c18ae5f6b631748c818898ea",
+    "skills/delta-plc-engineering/references/compatibility.json": "218068c77f8659fdb927607467a87d75acf4df7a4a6b4e3b41e3ba70111aff8c",
     "skills/delta-plc-engineering/references/dvp-wplsoft.md": "f80e75d2f735ba7cdc0dc8b5b6549d7af2c0d9c3bf4e5ad0e47a0e51a20f28eb",
-    "skills/delta-plc-engineering/references/ispsoft-diadesigner.md": "8a5cc3605788579838f6f02e1f521ae663f2451ffffe1e3eab96593f50c910ee",
+    "skills/delta-plc-engineering/references/ispsoft-diadesigner.md": "73896e6d61ea1a1b679d4e84fcb14a706f29b7f8e7aaef88bed13b003ebb1955",
     "skills/delta-plc-engineering/references/recovery.md": "21ce829ae2b5128da2a020b2bd7b3111d3507f77f5c5a0d5b2e40d2b8209c850",
     "workflows/plc-skill/S0-G4.json": "d6ee6a90ced5942532e95f7e0fbc9c8bb81be6bd3a57ebd24eadb6c8a332b9b5"
   },
   "output_hashes": {
     "skills/delta-plc-engineering/LICENSE": "d5cc351a99435261b6efa200f4329ffc1405292dcd5c032fd194d2a82afe6655",
-    "skills/delta-plc-engineering/SKILL.md": "ee1ebb61aff4811d875479454165dfc04b33d375c09f45f5dbbb1469404d85b6",
+    "skills/delta-plc-engineering/SKILL.md": "705547b6a765c9e985ff77f35e891cb5073ab1b63664e2b25c4ef52305d77215",
     "skills/delta-plc-engineering/references/ax.md": "3470b1d91c24bfd43ab0e5fc4573a0ca12178068efcfbb4bee205c3f277fae9a",
     "skills/delta-plc-engineering/references/bootstrap.md": "b4ad633540b63329b3093c4e90524e4a7ce28ccc4a577cbd9a644939fd43b7a6",
-    "skills/delta-plc-engineering/references/compatibility.json": "15c0aac25f21bd5a7ce0dffe4d0ea87c9614b441c18ae5f6b631748c818898ea",
+    "skills/delta-plc-engineering/references/compatibility.json": "218068c77f8659fdb927607467a87d75acf4df7a4a6b4e3b41e3ba70111aff8c",
     "skills/delta-plc-engineering/references/dvp-wplsoft.md": "f80e75d2f735ba7cdc0dc8b5b6549d7af2c0d9c3bf4e5ad0e47a0e51a20f28eb",
-    "skills/delta-plc-engineering/references/ispsoft-diadesigner.md": "8a5cc3605788579838f6f02e1f521ae663f2451ffffe1e3eab96593f50c910ee",
+    "skills/delta-plc-engineering/references/ispsoft-diadesigner.md": "73896e6d61ea1a1b679d4e84fcb14a706f29b7f8e7aaef88bed13b003ebb1955",
     "skills/delta-plc-engineering/references/recovery.md": "21ce829ae2b5128da2a020b2bd7b3111d3507f77f5c5a0d5b2e40d2b8209c850"
   },
   "read_scope": [
@@ -70,6 +70,14 @@
     },
     {
       "decision": "Refresh reviewed file-only inputs for core 0.5.0 and skill 1.1.0. Scope and verification in docs/adapters/delta-files.md. Prior release evidence remains historical."
+    },
+    {
+      "decision": "Skill 1.1.1 documents ISPSoft file selection and readback. Runtime and vendor qualification unchanged. Previous acceptance evidence remains historical.",
+      "updated_inputs": [
+        "skills/delta-plc-engineering/SKILL.md",
+        "skills/delta-plc-engineering/references/compatibility.json",
+        "skills/delta-plc-engineering/references/ispsoft-diadesigner.md"
+      ]
     }
   ],
   "hash_algorithm": "sha256-text-lf-v1"

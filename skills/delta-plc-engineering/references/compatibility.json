@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "skill_version": "1.1.0",
+  "skill_version": "1.1.1",
   "license": "MIT",
   "core_package": "universal-plc-agents",
   "core_version": "0.5.0",

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "S0-G0",
   "slice": "S0",
-  "revision": 2,
+  "revision": 3,
   "status": "ACCEPTED",
   "outcome": "CHANGED",
   "title": "Freeze invariants",
@@ -13,7 +13,7 @@
     "0584d9d1f85b8ec7f59cbf7c20c70b9e0fd365c1"
   ],
   "input_hashes": {
-    "AGENTS.md": "3b2b9ca6855e4db985b77f7e8cb6922419db7e61980c2a06699717d66a5776ac",
+    "AGENTS.md": "e12c6c547e244192afd6eb3173491782e99a8dc1c4ecca97e5d9319667aa374a",
     "INDEX.md": "0fe88cfd5018fe305cfa8f6112834f72ae0270da25953be34eb8ecc4ad1278b6",
     "SYSTEM_PROMPT.md": "10cfad5fa5a5a64a81efc15d541ed1b70b948939f0b851cc77aed6e89db001b9",
     "backends/ax/adapters/ax_deployment_worker/ax308_sp18_target.py": "50128d99b65629ccc914fbc1a4959301b585bec34a44d4c4965b4a52414dd3cb",
@@ -112,6 +112,12 @@
     },
     {
       "decision": "Refresh reviewed file-only inputs for core 0.5.0 and skill 1.1.0. Scope and verification in docs/adapters/delta-files.md. Prior release evidence remains historical."
+    },
+    {
+      "decision": "Skill 1.1.1 documents ISPSoft file selection and readback. Runtime and vendor qualification unchanged. Previous acceptance evidence remains historical.",
+      "updated_inputs": [
+        "AGENTS.md"
+      ]
     }
   ],
   "hash_algorithm": "sha256-text-lf-v1"

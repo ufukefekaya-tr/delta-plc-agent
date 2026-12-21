@@ -1,10 +1,10 @@
 ---
 name: delta-plc-engineering
-description: Engineer Delta AX, AS and DVP PLC projects with the Delta PLC Agent MCP, ISPSoft and WPLSoft workflows. Use for PLC source inspection, project creation or editing, build evidence, target routing and recovery. HMI screen design uses its own skill.
+description: Engineer Delta AX, AS and DVP PLC projects with the Delta PLC Agent MCP, ISPSoft .isp generation and editing, and WPLSoft workflows. Use for PLC source inspection, project creation or editing, build evidence, target routing and recovery. HMI screen design uses its own skill.
 license: MIT
 metadata:
   author: ufukefekaya-tr
-  version: "1.1.0"
+  version: "1.1.1"
   runtime_requirements: Configured Delta PLC Agent MCP; matching host-installed Windows tools for vendor-native work. Offline source operations can run on other hosts.
 ---
 
@@ -13,6 +13,26 @@ metadata:
 Use the existing MCP as the execution engine. This skill supplies engineering
 workflow and routing; it does not install software, grant device authority or
 replace a vendor compiler.
+
+## When the user asks for an ISPSoft file
+
+Treat “.isp oluştur”, “save as .isp” and “convert my ST to .isp” as requests
+for a file. Check the supplied sources first. A `not_implemented` response for
+`project.create` or `project.build` covers that IDE action only. Keep going
+through the [ISPSoft operation table](references/ispsoft-diadesigner.md) when
+a compatible file route exists.
+
+Resolve the exact CPU with toolchain `ispsoft` and no operation filter. Check
+`capabilities.list`, then use `adapter.invoke` to inspect an input with
+`isp.inspect`. Use `isp.patch_st` for an existing ST POU, `isp.pack` for a
+complete unpacked source directory, or `dvp.generate_isp` for an eligible SE
+template and JSON spec. A bare ST file needs a matching project or another
+explicitly supported exporter. Do not substitute an example CPU or template.
+Write a new path, reopen the file and verify the requested source change.
+Return its path, SHA-256 and verification result. Report IDE compilation and
+device activity separately.
+
+## Engineering workflow
 
 1. Read [bootstrap](references/bootstrap.md). Identify the exact model, existing
    project format and requested operation before choosing a route.

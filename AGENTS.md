@@ -20,3 +20,18 @@ Her edit/commit oturumundan hemen önce epoch ve exact scope'u yeniden doğrula;
 - Yerel commit zorunluluğu ve sınırları için [çok ajanlı çalışma](SYSTEM_PROMPT.md#6-çok-ajanlı-çalışma) uygulanır; push, remote değişikliği ve history rewrite ayrı yetkidir.
 - Marka/model/IDE seçimi [katalog](catalog/README.md) ve [Universal runtime](docs/UNIVERSAL_RUNTIME.md) üzerinden yapılır; AX varsayılan hedef değildir.
 - IDE ve canlı hedef yetkisi, kanıt sınıfları ve revizyon sürekliliği yalnız [kanonik politikanın Bölüm 2](SYSTEM_PROMPT.md#2-yetki-çevrimdışı-ide-ve-canlı-hedef) hükümleriyle belirlenir. Eski makine oturumunun yetkisi taşınmaz.
+
+## ISPSoft dosyası istendiğinde
+
+“Yeni .isp oluştur”, “projeyi kaydet” veya “ST'yi .isp yap” talebinde önce
+[PLC becerisindeki seçim tablosunu](skills/delta-plc-engineering/references/ispsoft-diadesigner.md)
+oku. Tam model ve `ispsoft` ile `target.resolve` çağrısını işlem filtresi
+olmadan yap. `capabilities.list` içinde dosya işlemlerini ayrıca kontrol et.
+`project.create` veya `project.build` için `not_implemented` sonucu yalnız o
+IDE işlemini kapsar. `workspace.create` ise boş çalışma alanı açar.
+
+Kaynak uygunsa `adapter.invoke` üzerinden `isp.inspect` ile başla. Mevcut ST
+bloğunu `isp.patch_st`, açılmış kaynağı `isp.pack`, uyumlu DVP12SE11R veya DVP12SE11T
+şablonu ve JSON tanımını `dvp.generate_isp` ile ayrı dosyaya yaz. Sonucu
+yeniden açıp istenen değişikliği doğrula. Eksikse yalnız gerekli girdiyi sor.
+Dosya üretimi, IDE derlemesi ve cihaza aktarımı ayrı raporla.
